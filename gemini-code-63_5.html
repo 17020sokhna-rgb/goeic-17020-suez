@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>وحدة فحص المنتجات 17020 - فرع السويس</title>
+    <!-- خط تجوال من Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #2e7d32;
+            --primary-dark: #1b5e20;
+            --accent-color: #c5a059;
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --text-main: #2c3e50;
+            --border-color: #dcdfe6;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-main); }
+
+        .header {
+            background: linear-gradient(135deg, #ffffff 0%, #e8f5e9 100%);
+            color: var(--primary-dark);
+            padding: 15px 30px;
+            border-bottom: 4px solid var(--accent-color);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .header-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .header-titles { text-align: center; flex-grow: 1; }
+        .header-titles h1 { font-size: 22px; margin-bottom: 4px; font-weight: 800; color: var(--primary-dark); }
+        .header-titles h2 { font-size: 15px; font-weight: 600; color: #388e3c; }
+
+        .logo-img {
+            height: 85px;
+            width: 85px;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; text-align: center; }
+            .header-titles h1 { font-size: 18px; }
+            .header-titles h2 { font-size: 13px; }
+            .logo-img { height: 65px; width: 65px; }
+        }
+
+        .container { max-width: 850px; margin: 30px auto; padding: 0 15px; }
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #e8f5e9;
+            padding-bottom: 8px;
+        }
+
+        .service-selection { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px; }
+        @media (max-width: 600px) { .service-selection { grid-template-columns: 1fr; } }
+
+        .service-option {
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            background: #fafafa;
+        }
+
+        .service-option:hover { border-color: var(--primary-color); background-color: #f1f8e9; }
+        .service-option input[type="radio"] { position: absolute; opacity: 0; }
+        .service-option.active { border-color: var(--primary-color); background-color: #e8f5e9; box-shadow: 0 0 0 1px var(--primary-color); }
+        .service-option i { font-size: 28px; color: var(--primary-color); margin-bottom: 10px; }
+        .service-option span { display: block; font-weight: 700; font-size: 15px; color: var(--text-main); }
+
+        .download-box {
+            background: #fffdf5;
+            border: 1px dashed var(--accent-color);
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .download-btn {
+            background-color: var(--accent-color);
+            color: white;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            transition: background 0.3s;
+        }
+
+        .download-btn:hover { background-color: #b08d48; }
+
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px; }
+        @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+
+        .form-group { display: flex; flex-direction: column; gap: 6px; }
+        label { font-weight: 600; font-size: 14px; }
+        input[type="text"], input[type="tel"] {
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+            transition: border 0.3s;
+        }
+        input[type="text"]:focus, input[type="tel"]:focus { border-color: var(--primary-color); }
+
+        .upload-instructions {
+            background: #f1f8e9;
+            border-right: 4px solid var(--primary-color);
+            padding: 12px 15px;
+            font-size: 13.5px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .file-dropzone {
+            border: 2px dashed #81c784;
+            background: #fbfdff;
+            border-radius: 8px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            margin-bottom: 25px;
+            transition: background 0.3s;
+        }
+        .file-dropzone:hover { background: #f1f8e9; }
+
+        .submit-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.3s;
+        }
+        .submit-btn:hover { background: var(--primary-dark); }
+        .submit-btn:disabled { background: #a5d6a7; cursor: not-allowed; }
+
+        .success-box {
+            display: none;
+            background: #e8f5e9;
+            border: 2px solid #a5d6a7;
+            color: #1b5e20;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        .success-box i { font-size: 40px; margin-bottom: 10px; color: #2e7d32; }
+
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .contact-card {
+            background: #fdfdfd;
+            border: 1px solid #e2e8f0;
+            border-top: 3px solid var(--primary-color);
+            border-radius: 8px;
+            padding: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .contact-card:hover { transform: translateY(-3px); box-shadow: 0 6px 15px rgba(0,0,0,0.06); }
+        
+        .contact-card.chief { 
+            grid-column: 1 / -1; 
+            background: #f0f7f0; 
+            border-top: 4px solid var(--accent-color); 
+            text-align: center; 
+        }
+
+        .contact-card.quality-officer {
+            background: #fffdf5;
+            border-top: 3px solid var(--accent-color);
+            border-color: #ffe082;
+        }
+
+        .contact-card .role { font-size: 13px; color: #666; font-weight: 600; margin-bottom: 5px; }
+        .contact-card.chief .role { font-size: 14px; color: var(--primary-dark); }
+        .contact-card.quality-officer .role { color: #8d6e63; font-weight: 700; }
+        
+        .contact-card .name { font-size: 16px; font-weight: 800; color: var(--text-main); margin-bottom: 8px; }
+        .contact-card.chief .name { font-size: 18px; color: #1b5e20; }
+        .contact-card.quality-officer .name { color: #2e7d32; }
+
+        .contact-card .phone-link { 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 6px; 
+            color: var(--primary-color); 
+            text-decoration: none; 
+            font-weight: 700; 
+            font-size: 14px; 
+            direction: ltr; 
+        }
+        .contact-card .phone-link:hover { text-decoration: underline; color: var(--accent-color); }
+
+        .page-footer {
+            background: #ffffff;
+            border-top: 2px solid var(--accent-color);
+            text-align: center;
+            padding: 22px 15px;
+            margin-top: 40px;
+            color: var(--primary-dark);
+            font-weight: 700;
+            font-size: 15px;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.03);
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-content">
+            <img src="images.jfif" onerror="this.src='https://upload.wikimedia.org/wikipedia/ar/e/e6/GOEIC_Logo.png'" alt="لوجو الهيئة" class="logo-img">
+            <div class="header-titles">
+                <h1>الهيئة العامة للرقابة على الصادرات والواردات</h1>
+                <h2>الإدارة المركزية لفرع الهيئة بالسويس - وحدة فحص المنتجات (ISO/IEC 17020)</h2>
+            </div>
+            <img src="لوجو 17020.PNG" onerror="this.style.display='none'" alt="لوجو 17020" class="logo-img">
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- كارت تقديم الطلب -->
+        <div class="card">
+            <form id="inspectionForm" onsubmit="handleFormSubmit(event)">
+                
+                <div class="section-title">
+                    <i class="fa-solid fa-layer-group"></i> 1. نوع شهادة الفحص المطلوبة
+                </div>
+                
+                <div class="service-selection">
+                    <label class="service-option" id="opt-scrap" onclick="selectService('scrap')">
+                        <input type="radio" name="service_type" value="طلب شهادة فحص خردة ومخلفات" required>
+                        <i class="fa-solid fa-recycle"></i>
+                        <span>طلب شهادة فحص خردة ومخلفات</span>
+                    </label>
+
+                    <label class="service-option" id="opt-product" onclick="selectService('product')">
+                        <input type="radio" name="service_type" value="طلب شهادة فحص منتجات نهائية" required>
+                        <i class="fa-solid fa-box-open"></i>
+                        <span>طلب شهادة فحص منتجات نهائية</span>
+                    </label>
+                </div>
+
+                <div id="downloadBox" class="download-box">
+                    <div>
+                        <strong id="downloadTitle" style="color: #6d4c41; display:block; margin-bottom: 3px;"></strong>
+                        <span style="font-size: 13px; color: #5d4037;">يرجى تحميل النموذج، تعبئة البيانات، والتوقيع عليه تمهيداً لدمجه مع المرفقات.</span>
+                    </div>
+                    <a id="downloadLink" href="#" target="_blank" class="download-btn">
+                        <i class="fa-solid fa-file-pdf"></i> تحميل النموذج
+                    </a>
+                </div>
+
+                <div class="section-title">
+                    <i class="fa-solid fa-id-card"></i> 2. بيانات المستورد والشحنة
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>اسم المستورد / الشركة *</label>
+                        <input type="text" id="importer_name" name="importer_name" placeholder="أدخل اسم المستورد" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>رقم التسجيل الضريبي *</label>
+                        <input type="text" id="tax_id" name="tax_id" placeholder="أدخل الرقم الضريبي" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>رقم الشهادة الجمركية (46) *</label>
+                        <input type="text" id="customs_cert_no" name="customs_cert_no" placeholder="أدخل رقم الشهادة الجمركية" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>رقم التليفون / الموبايل *</label>
+                        <input type="tel" id="phone_number" name="phone_number" placeholder="مثال: 01xxxxxxxxx" required>
+                    </div>
+                </div>
+
+                <div class="section-title">
+                    <i class="fa-solid fa-paperclip"></i> 3. رفع المستندات المجمعة
+                </div>
+
+                <div class="upload-instructions">
+                    <strong>تنبيه هام للمستندات المطلوبة:</strong><br>
+                    يرجى دمج المستندات الآتية في <strong>ملف PDF واحد فقط</strong> لا يتجاوز 30 ميجابايت قبل الرفع[cite: 1, 2]:
+                    <ol style="margin-right: 20px; margin-top: 5px;">
+                        <li>أصل طلب الفحص (مستوفى وموقع عليه)[cite: 1, 2].</li>
+                        <li>بوليصة الشحن (Bill of Lading)[cite: 1, 2].</li>
+                        <li>الفاتورة التجارية (Invoice)[cite: 1, 2].</li>
+                        <li>قائمة التعبئة (Packing List)[cite: 1, 2].</li>
+                    </ol>
+                </div>
+
+                <div class="file-dropzone" onclick="document.getElementById('merged_pdf').click()">
+                    <i class="fa-solid fa-cloud-arrow-up" style="font-size: 32px; color: var(--primary-color); margin-bottom: 8px;"></i>
+                    <p style="font-weight: bold; margin-bottom: 4px;">اضغط هنا لرفع ملف الـ PDF المجمع</p>
+                    <p style="font-size: 12px; color: #777;">(يجب أن يحتوي الملف على النموذج الموقع وكافة المرفقات)</p>
+                    <input type="file" id="merged_pdf" name="merged_pdf" accept="application/pdf" style="display: none;" onchange="updateFileName(this)" required>
+                    <div id="file-name-display" style="margin-top: 8px; font-weight: bold; color: var(--primary-dark);"></div>
+                </div>
+
+                <button type="submit" id="submitBtn" class="submit-btn">
+                    <i class="fa-solid fa-paper-plane"></i> إرسال الطلب
+                </button>
+
+                <div id="successBox" class="success-box">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <h3>تم استلام طلبكم بنجاح!</h3>
+                    <p>تم تسجيل بيانات الشحنة ورفع المستندات إلى وحدة فحص المنتجات 17020 بفرع السويس للمراجعة.</p>
+                </div>
+            </form>
+        </div>
+
+        <!-- كارت الهيكل التنظيمي وبيانات التواصل -->
+        <div class="card">
+            <div class="section-title">
+                <i class="fa-solid fa-users-gear"></i> الهيكل التنظيمي وبيانات الاتصال بالوحدة
+            </div>
+
+            <div class="contacts-grid">
+                <div class="contact-card chief">
+                    <div class="role">رئيس الإدارة المركزية لفرع الهيئة بالسويس</div>
+                    <div class="name">د / وليد الصديق حرز</div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="role">المدير العام لإدارة السلع الصناعية</div>
+                    <div class="name">د / أشرف محمد</div>
+                    <a href="tel:01222204583" class="phone-link"><i class="fa-solid fa-phone"></i> 01222204583</a>
+                </div>
+
+                <div class="contact-card">
+                    <div class="role">مدير إدارة السلع الصناعية</div>
+                    <div class="name">م / أحمد العدوي</div>
+                    <a href="tel:01001104869" class="phone-link"><i class="fa-solid fa-phone"></i> 01001104869</a>
+                </div>
+
+                <div class="contact-card">
+                    <div class="role">مدير الوحدة 17020</div>
+                    <div class="name">م / خالد أمين</div>
+                    <a href="tel:01158999544" class="phone-link"><i class="fa-solid fa-phone"></i> 01158999544</a>
+                </div>
+
+                <div class="contact-card">
+                    <div class="role">نائب مدير الوحدة 17020</div>
+                    <div class="name">م / محمد جابر</div>
+                    <a href="tel:01118261068" class="phone-link"><i class="fa-solid fa-phone"></i> 01118261068</a>
+                </div>
+
+                <div class="contact-card">
+                    <div class="role">نقطة اتصال الوحدة بالفرع (1)</div>
+                    <div class="name">م / سالم السيد</div>
+                    <a href="tel:01020632661" class="phone-link"><i class="fa-solid fa-phone"></i> 01020632661</a>
+                </div>
+
+                <div class="contact-card quality-officer">
+                    <div class="role">ممثل الجودة بفرع الهيئة بالسويس & نقطة الاتصال</div>
+                    <div class="name">م / محمد صابر</div>
+                    <a href="tel:01009429078" class="phone-link"><i class="fa-solid fa-phone"></i> 01009429078</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="page-footer">
+        <p><i class="fa-solid fa-award" style="color: var(--accent-color);"></i> مع تحيات ممثل الجودة بالإدارة المركزية لفرع الهيئة بالسويس: <strong>م / محمد صابر</strong></p>
+    </footer>
+
+    <script>
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby9TYgkDva5xaPMex1G9WJYOOEFS2LorNbzckCO-L9PMosP1Cpj1vbGv9MZQeYrVnLR3A/exec";
+
+        const formUrls = {
+            'scrap': 'F 07-01-01_01_طلب شهادة الفحص (1) (1).pdf',
+            'product': 'Emailing F 07-01-01_01_طلب شهادة الفحص.pdf'
+        };
+
+        function selectService(type) {
+            document.querySelectorAll('.service-option').forEach(el => el.classList.remove('active'));
+            const selectedBox = document.getElementById('opt-' + type);
+            selectedBox.classList.add('active');
+            selectedBox.querySelector('input').checked = true;
+
+            const downloadBox = document.getElementById('downloadBox');
+            const downloadLink = document.getElementById('downloadLink');
+            const downloadTitle = document.getElementById('downloadTitle');
+
+            downloadBox.style.display = 'flex';
+            downloadLink.href = formUrls[type];
+            downloadLink.setAttribute('download', type === 'scrap' ? 'نموذج_فحص_خردة.pdf' : 'نموذج_فحص_منتجات.pdf');
+
+            if (type === 'scrap') {
+                downloadTitle.innerText = "نموذج طلب شهادة فحص خردة ومخلفات (F 07-01-01/02)";
+            } else {
+                downloadTitle.innerText = "نموذج طلب شهادة فحص منتجات نهائية (F 07-01-01/01)";
+            }
+        }
+
+        function updateFileName(input) {
+            const display = document.getElementById('file-name-display');
+            if (input.files && input.files[0]) {
+                const fileSizeMB = (input.files[0].size / (1024 * 1024)).toFixed(2);
+                display.innerText = `تم اختيار الملف: ${input.files[0].name} (${fileSizeMB} ميجابايت)`;
+            }
+        }
+
+        function toBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = () => resolve(reader.result.split(',')[1]);
+                reader.onerror = error => reject(error);
+            });
+        }
+
+        async function handleFormSubmit(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const successBox = document.getElementById('successBox');
+            
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري حفظ البيانات وإرسال الطلب...';
+            successBox.style.display = 'none';
+
+            const fileInput = document.getElementById('merged_pdf');
+            const file = fileInput.files[0];
+
+            const maxLimitMB = 30;
+            const fileSizeMB = file.size / (1024 * 1024);
+
+            if (fileSizeMB > maxLimitMB) {
+                alert(`حجم الملف المرفق (${fileSizeMB.toFixed(2)} ميجابايت) يتجاوز الحد الأقصى المسموح به (${maxLimitMB} ميجابايت).`);
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> إرسال الطلب';
+                return;
+            }
+
+            try {
+                const fileBase64 = await toBase64(file);
+                const selectedService = document.querySelector('input[name="service_type"]:checked').value;
+                const importerName = document.getElementById('importer_name').value;
+                const taxId = document.getElementById('tax_id').value;
+                const customsCertNo = document.getElementById('customs_cert_no').value;
+                const phoneNumber = document.getElementById('phone_number').value;
+
+                const formData = new URLSearchParams();
+                formData.append('serviceType', selectedService);
+                formData.append('importerName', importerName);
+                formData.append('taxId', taxId);
+                formData.append('customsCertNo', customsCertNo);
+                formData.append('phoneNumber', phoneNumber);
+                formData.append('fileName', `${customsCertNo}_${importerName}.pdf`);
+                formData.append('fileType', file.type || "application/pdf");
+                formData.append('file', fileBase64);
+
+                const response = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+
+                if (result.status === "success") {
+                    successBox.style.display = 'block';
+                    document.getElementById('inspectionForm').reset();
+                    document.getElementById('file-name-display').innerText = '';
+                    document.getElementById('downloadBox').style.display = 'none';
+                    document.querySelectorAll('.service-option').forEach(el => el.classList.remove('active'));
+                    btn.style.display = 'none';
+                } else {
+                    alert("حدث خطأ أثناء حفظ الطلب: " + result.message);
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> إرسال الطلب';
+                }
+
+            } catch (err) {
+                console.error(err);
+                alert("تعذر الاتصال بالخادم، يرجى التحقق من اتصال الإنترنت والمحاولة مجدداً.");
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> إرسال الطلب';
+            }
+        }
+    </script>
+</body>
+</html>
